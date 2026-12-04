@@ -8,6 +8,10 @@
     executable = true;
   };
 
+  # User-level skills, available in every project. Same deal as statusline.sh:
+  # edit them under modules/home/claude/skills/ and rebuild.
+  home.file.".claude/skills/screenshot".source = ./skills/screenshot;
+
   # ~/.claude/settings.json stays a real writable file (Claude Code writes to
   # it), so home-manager can't own it outright. Instead settings-baseline.json
   # holds the keys we want to survive a rebuild -- notably the permission

@@ -50,6 +50,7 @@
     in
     [
       zed-wrapped
+      t3code
     ];
 
 
