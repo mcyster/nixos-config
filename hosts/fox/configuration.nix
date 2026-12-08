@@ -50,7 +50,7 @@
     in
     [
       zed-wrapped
-      t3code
+      pkgs.t3code
     ];
 
 
