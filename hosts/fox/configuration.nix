@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, llm-agents, ... }:
 
 {
   imports = [
@@ -50,7 +50,9 @@
     in
     [
       zed-wrapped
+      pkgs.claude-code
       pkgs.t3code
+      llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
     ];
 
 
