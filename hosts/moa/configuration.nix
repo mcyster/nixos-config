@@ -119,11 +119,12 @@ in
     };
   };
 
-  services.smartd.enable = true;
   environment.variables.EDITOR = lib.mkForce "vim";
   zramSwap.enable = true;
 
   system.stateVersion = "25.11";
+
+  my.services.smartd.enable = true;
 
   my = {
     users = {

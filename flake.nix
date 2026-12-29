@@ -30,6 +30,7 @@
               ./modules/games
               ./modules/services/netwatch.nix
               ./modules/services/tailscale.nix
+              ./modules/services/smartd.nix
               ./modules/virtualisation/docker.nix
             ]
             ++ modules;

@@ -76,6 +76,8 @@
 
   zramSwap.enable = true;
 
+  my.services.smartd.enable = true;
+
   # New modular config
   my = {
     users = {
