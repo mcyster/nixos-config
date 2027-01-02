@@ -25,38 +25,16 @@
     enable = true;
     adminAddr = "webmaster@localhost";
     extraModules = [ "proxy" "proxy_http" ];
-    # Consolidate access logs into a single access.log so that the
-    # cyster.com vhost can define its own conditional CustomLog below
-    # (a vhost-level CustomLog replaces the server-level one).
-    # plants.cyster.com re-declares its per-vhost logs in extraConfig to
-    # keep its current log layout unchanged.
-    logPerVirtualHost = false;
     virtualHosts."cyster.com" = {
       documentRoot = "/srv/www/cyster.com/public";
       enableACME = true;
       forceSSL = true;
       serverAliases = [ "www.cyster.com" ];
-      extraConfig = ''
-        # --- experimental: reverse proxy /tog/ to a workstation tog
-        # instance over a reverse SSH tunnel (127.0.0.1:8472) ---
-        ProxyPreserveHost On
-        ProxyPass /tog/ http://127.0.0.1:8472/
-        ProxyPassReverse /tog/ http://127.0.0.1:8472/
-
-        # /tog/ URLs carry a capability secret; keep them out of the
-        # access log.  This vhost's CustomLog replaces the server-level
-        # one (see logPerVirtualHost above).
-        SetEnvIf Request_URI "^/tog" tog_no_log
-        CustomLog /var/log/httpd/access.log common env=!tog_no_log
-      '';
     };
     virtualHosts."plants.cyster.com" = {
       enableACME = true;
       forceSSL = true;
       extraConfig = ''
-        # Preserve this vhost's own log files (logPerVirtualHost = false).
-        ErrorLog /var/log/httpd/error-plants.cyster.com.log
-        CustomLog /var/log/httpd/access-plants.cyster.com.log common
         ProxyPreserveHost On
         ProxyPass / http://127.0.0.1:8001/
         ProxyPassReverse / http://127.0.0.1:8001/
